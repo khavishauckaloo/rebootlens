@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rebootlens"
+version = "0.2.0"
+description = "Read-only reboot-readiness checker for systemd-based Ubuntu and Debian"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rebootlens = "rebootlens.cli:main"
+
+[tool.setuptools]
+packages = ["rebootlens", "rebootlens.rules"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S104", "S108"]
+"harness/*" = ["S", "E501"]
+"rebootlens/model.py" = ["UP042"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["rebootlens"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true

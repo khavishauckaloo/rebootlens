@@ -1,0 +1,4 @@
+- name: Check reboot readiness
+  hosts: all
+  roles:
+    - rebootlens

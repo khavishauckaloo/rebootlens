@@ -1,0 +1,36 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ruff mypy pytest pytest-cov -e .
+      - run: ruff check .
+      - run: mypy rebootlens
+      - run: pytest -q --cov
+      - run: shellcheck packaging/build-deb.sh harness/build-image.sh
+      - run: ./packaging/build-deb.sh
+  vm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [noble, resolute]
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils debootstrap openssh-client
+      - run: sudo ./harness/build-image.sh /tmp/vm ${{ matrix.suite }}
+      - run: sudo python3 harness/run.py --vm-dir /tmp/vm --out /tmp/vm/out
+      - run: sudo python3 harness/report.py /tmp/vm/out --check

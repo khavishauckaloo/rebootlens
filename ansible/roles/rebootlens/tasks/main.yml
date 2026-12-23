@@ -1,0 +1,26 @@
+- name: Copy the package
+  ansible.builtin.copy:
+    src: "{{ rebootlens_deb }}"
+    dest: /var/cache/apt/archives/rebootlens.deb
+    mode: "0644"
+  become: true
+
+- name: Install the package
+  ansible.builtin.apt:
+    deb: /var/cache/apt/archives/rebootlens.deb
+  become: true
+
+- name: Run the checker
+  ansible.builtin.command: rebootlens --json
+  become: true
+  register: rebootlens_run
+  changed_when: false
+  failed_when: rebootlens_run.rc not in [0, 1]
+
+- name: Save each host's report on the control machine
+  ansible.builtin.copy:
+    content: "{{ rebootlens_run.stdout }}"
+    dest: "{{ rebootlens_report_dir }}/{{ inventory_hostname }}.json"
+    mode: "0600"
+  delegate_to: localhost
+  become: false

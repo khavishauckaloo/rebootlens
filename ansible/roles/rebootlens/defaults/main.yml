@@ -1,0 +1,2 @@
+rebootlens_deb: ""  # path on the control machine to the built .deb
+rebootlens_report_dir: ./reports
