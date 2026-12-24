@@ -1,8 +1,12 @@
-# rebootlens
+<h1 align="center">rebootlens</h1>
 
-[![CI](https://github.com/khavishauckaloo/rebootlens/actions/workflows/ci.yml/badge.svg)](https://github.com/khavishauckaloo/rebootlens/actions/workflows/ci.yml)
+<p align="center"><i>What will be different, or broken, if you reboot this machine right now?</i></p>
 
-**What will be different, or broken, if you reboot this machine right now?**
+<p align="center">
+  <a href="https://github.com/khavishauckaloo/rebootlens/actions/workflows/ci.yml"><img src="https://github.com/khavishauckaloo/rebootlens/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/khavishauckaloo/rebootlens/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/platform-Linux-lightgrey" alt="Linux">
+</p>
 
 A read-only checker for Ubuntu and Debian with systemd. It compares what is running now with what
 is configured to happen at the next boot and shows the evidence for each difference.
@@ -126,6 +130,6 @@ disappeared. Results, including failures: [docs/results.md](docs/results.md).
 
 `ansible-playbook -i hosts ansible/site.yml -e rebootlens_deb=$PWD/dist/rebootlens_0.2.0_all.deb`
 
-## Licence
+## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 Khavish Auckaloo.
