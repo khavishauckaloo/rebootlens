@@ -1,0 +1,26 @@
+{
+  "name": "rebootlens",
+  "tagline": "Find out what will break before you reboot",
+  "description": "rebootlens checks an Ubuntu or Debian machine and shows what will be different after a reboot. It compares what is running now with what is set to start at the next boot, with evidence for each difference. It is read-only, so it changes nothing.\n\nIt is tested by rebooting real virtual machines on GitHub, and installs as a standard Ubuntu package.",
+  "tags": [
+    "Python",
+    "Linux",
+    "systemd",
+    "CLI"
+  ],
+  "category": "Scripts",
+  "type": "Developer tools",
+  "symbol": "code",
+  "install_notes": "",
+  "downloads": [
+    {
+      "platform": "Linux",
+      "url": "https://github.com/khavishauckaloo/rebootlens/releases/download/v0.2.0/rebootlens_0.2.0_all.deb",
+      "keep_updated": true
+    }
+  ],
+  "icon": "",
+  "screenshots": [
+    ".github/app/rebootlens-terminal.png"
+  ]
+}
